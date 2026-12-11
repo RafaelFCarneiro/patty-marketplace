@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "patty": {
+      "command": "npx",
+      "args": ["-y", "@rfc0/patty@latest"]
+    }
+  }
+}
