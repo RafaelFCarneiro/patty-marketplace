@@ -14,9 +14,9 @@ const AGENT_PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.sche
 const AGENT_MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
 const STDIO = 'stdio';
 const SHARED_MANIFEST_FIELDS = ['name', 'version', 'description'];
-const SERVER_FIELDS = ['command', 'args', 'env', 'cwd'];
 
 const errors = [];
+const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const fail = (message) => errors.push(message);
 const readJson = (path) => {
   if (!existsSync(path)) {
@@ -24,13 +24,15 @@ const readJson = (path) => {
     return undefined;
   }
   try {
-    return JSON.parse(readFileSync(path, 'utf8'));
+    const parsed = JSON.parse(readFileSync(path, 'utf8'));
+    if (isObject(parsed)) return parsed;
+    fail(`${path}: the root must be a JSON object`);
   } catch (error) {
     fail(`${path}: not valid JSON (${error.message})`);
-    return undefined;
   }
+  return undefined;
 };
-const pick = (object, fields) => Object.fromEntries(fields.filter((f) => object?.[f] !== undefined).map((f) => [f, object[f]]));
+const withType = (server) => ({ ...server, type: server.type ?? STDIO });
 
 const pluginDirs = readdirSync(PLUGINS_DIR, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 
@@ -75,12 +77,17 @@ function checkMcp(dir) {
   const agent = readJson(join(dir, AGENT_MCP));
   if (!claude || !agent) return;
   if (agent.$schema !== AGENT_MCP_SCHEMA) fail(`${join(dir, AGENT_MCP)}: $schema must be ${AGENT_MCP_SCHEMA}`);
-  const claudeServers = claude.mcpServers ?? {};
-  const agentServers = agent.mcpServers ?? {};
-  const names = [...new Set([...Object.keys(claudeServers), ...Object.keys(agentServers)])];
-  names.forEach((name) => {
-    if (agentServers[name] && agentServers[name].type !== STDIO) fail(`${join(dir, AGENT_MCP)}: server "${name}" must declare "type": "${STDIO}"`);
-    if (!isDeepStrictEqual(pick(claudeServers[name], SERVER_FIELDS), pick(agentServers[name], SERVER_FIELDS)))
+  if (!isObject(claude.mcpServers)) return fail(`${join(dir, CLAUDE_MCP)}: mcpServers must be an object`);
+  if (!isObject(agent.mcpServers)) return fail(`${join(dir, AGENT_MCP)}: mcpServers must be an object`);
+  const claudeServers = claude.mcpServers;
+  const agentServers = agent.mcpServers;
+  const claudeNames = Object.keys(claudeServers).sort();
+  const agentNames = Object.keys(agentServers).sort();
+  if (!isDeepStrictEqual(claudeNames, agentNames))
+    return fail(`${dir}: MCP files name different servers: ${CLAUDE_MCP} [${claudeNames}], ${AGENT_MCP} [${agentNames}]`);
+  agentNames.forEach((name) => {
+    if (agentServers[name].type === undefined) fail(`${join(dir, AGENT_MCP)}: server "${name}" must declare its "type"`);
+    if (!isDeepStrictEqual(withType(claudeServers[name]), withType(agentServers[name])))
       fail(`${dir}: MCP files describe server "${name}" differently`);
   });
 }

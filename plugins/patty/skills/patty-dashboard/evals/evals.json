@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "I want a dashboard to see where my money's going and what I currently have in my accounts. I mostly care about my BRL accounts, I have a USD account too but don't really check it often.",
-      "expected_output": "A new dashboard is saved via save_dashboard with a category-spending section and an accounts/balances section. The agent reads patty://openapi (or GET /api/openapi.json) before writing any fetch call, maps 'where the money goes' to aggregate_spending (groupBy: category) and 'cash flow' to get_account_balances. The saved HTML is self-contained, fetches everything live from same-origin /api on load, and carries a closed-shape patty:dashboard-manifest comment recording perspectives ['where-the-money-goes','cash-flow'] and currencies including BRL.",
+      "expected_output": "A new dashboard is saved via save_dashboard with a category-spending section and an accounts/balances section. The agent reads the API contract (the get_api_contract tool, the patty://openapi resource or GET /api/openapi.json) before writing any fetch call, maps 'where the money goes' to aggregate_spending (groupBy: category) and 'cash flow' to get_account_balances. The saved HTML is self-contained, fetches everything live from same-origin /api on load, and carries a closed-shape patty:dashboard-manifest comment recording perspectives ['where-the-money-goes','cash-flow'] and currencies including BRL.",
       "files": [],
       "expectations": [
-        "Agent reads the patty://openapi resource or GET /api/openapi.json before generating any fetch() call",
+        "Agent reads the API contract (the get_api_contract tool, the patty://openapi resource or GET /api/openapi.json) before generating any fetch() call",
         "Generated HTML contains no `const|let|var <name> = [...]`/`{...}` literal holding transaction/balance/account data",
-        "Every data fetch path in the HTML is relative and starts with /api/ (same-origin); the only external reference is a pinned Chart.js CDN <script> with an integrity attribute",
+        "Every data fetch path in the HTML is relative and starts with /api/ (same-origin), and the fragment carries no external reference (no <script src>: the PATTY shell already loads Chart.js)",
         "Spending and balances are rendered grouped per currency (BRL and USD kept in separate blocks/figures, never summed together)",
         "Category and account labels come from API-provided fields (e.g. categoryName, typeLabel) rather than hardcoded English vocabulary",
         "Each data-driven section has visibly distinct loading, empty, and error states in the markup/script",
