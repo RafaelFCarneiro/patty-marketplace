@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "patty",
+  "owner": {
+    "name": "Rafael Carneiro",
+    "url": "https://github.com/RafaelFCarneiro"
+  },
+  "description": "Plugins for PATTY, the AI-first personal finance MCP: its MCP server and skills, and MCP servers that help with its work.",
+  "plugins": [
+    {
+      "name": "patty",
+      "source": "./plugins/patty",
+      "description": "PATTY's MCP server (npx @rfc0/patty@latest) and its dashboard and tour skills."
+    }
+  ]
+}
