@@ -36,8 +36,29 @@ const withType = (server) => ({ ...server, type: server.type ?? STDIO });
 
 const pluginDirs = readdirSync(PLUGINS_DIR, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 
-const localPath = (source) => (typeof source === 'string' ? source : source?.path);
+const LOCAL = 'local';
+const localPath = (source) => (typeof source === 'string' ? source : source?.source === LOCAL ? source.path : undefined);
 const folderOf = (dir) => `./${PLUGINS_DIR}/${dir}`;
+
+const GITHUB = 'https://github.com/';
+const GIT_SUFFIX = /\.git$/;
+const OWNER_REPO = /^[\w.-]+\/[\w.-]+$/;
+const gitUrl = (url) => (OWNER_REPO.test(url) ? `${GITHUB}${url}` : url).replace(GIT_SUFFIX, '');
+const remoteOf = (source) =>
+  source?.source === 'github'
+    ? { url: gitUrl(source.repo), path: undefined, ref: source.ref, sha: source.sha }
+    : { url: gitUrl(source?.url ?? ''), path: source?.path, ref: source?.ref, sha: source?.sha };
+const isRemote = (source) => typeof source === 'object' && source !== null && localPath(source) === undefined;
+
+function checkRemoteSources(claude, codex) {
+  claude.plugins
+    .filter((p) => isRemote(p.source))
+    .forEach((p) => {
+      const twin = codex.plugins.find((c) => c.name === p.name);
+      if (twin && !isDeepStrictEqual(remoteOf(p.source), remoteOf(twin.source)))
+        fail(`catalogs fetch plugin "${p.name}" from different sources: ${JSON.stringify(p.source)} vs ${JSON.stringify(twin.source)}`);
+    });
+}
 
 function checkCatalogs() {
   const claude = readJson(CLAUDE_CATALOG);
@@ -47,6 +68,7 @@ function checkCatalogs() {
   const claudeNames = claude.plugins.map((p) => p.name).sort();
   const codexNames = codex.plugins.map((p) => p.name).sort();
   if (!isDeepStrictEqual(claudeNames, codexNames)) fail(`catalogs list different plugins: ${claudeNames} vs ${codexNames}`);
+  checkRemoteSources(claude, codex);
   [
     [CLAUDE_CATALOG, claude],
     [CODEX_CATALOG, codex],
