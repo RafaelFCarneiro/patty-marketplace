@@ -8,19 +8,63 @@ own, so switching from a config-file setup keeps your data.
 
 ## Install
 
-| Client | Add the marketplace, then install `patty` |
-|---|---|
-| Claude Code | `claude plugin marketplace add RafaelFCarneiro/patty-marketplace`, then `claude plugin install patty@patty` (or `/plugin marketplace add …` and `/plugin install patty@patty` in a session) |
-| Claude Desktop, Code and Cowork | **Customize → Plugins → Add marketplace**: `RafaelFCarneiro/patty-marketplace`, then **Install** on `patty` |
-| Copilot CLI | `copilot plugin marketplace add RafaelFCarneiro/patty-marketplace`, then `copilot plugin install patty@patty` |
-| VS Code | Settings: `"chat.plugins.enabled": true` and `"chat.plugins.marketplaces": ["RafaelFCarneiro/patty-marketplace"]`; then **Agent Customizations → Browse → patty → Install** |
-| Codex | `codex plugin marketplace add RafaelFCarneiro/patty-marketplace`, then `/plugins` in `codex` → **PATTY** → `patty` → install |
+Each client adds the marketplace, then installs `patty`.
 
-Start a new session after installing. The first PATTY tool call asks you to sign in (PATTY's
+**Already set PATTY up with `setup`?** Remove that setup first, or the client runs two PATTY servers and lists every
+tool twice. This removes only PATTY's own config entry and skills:
+
+```bash
+npx @rfc0/patty@latest setup <client> --remove-config
+```
+
+### Claude Code
+
+```bash
+claude plugin marketplace add RafaelFCarneiro/patty-marketplace
+claude plugin install patty@patty
+```
+
+Inside a session, the same two steps are `/plugin marketplace add RafaelFCarneiro/patty-marketplace` and
+`/plugin install patty@patty`.
+
+### Claude Desktop (Code and Cowork)
+
+1. Open **Customize → Plugins → Add marketplace**.
+2. Enter `RafaelFCarneiro/patty-marketplace`.
+3. Select **Install** on `patty`.
+
+### Copilot CLI
+
+```bash
+copilot plugin marketplace add RafaelFCarneiro/patty-marketplace
+copilot plugin install patty@patty
+```
+
+### VS Code
+
+1. Add to your settings:
+
+   ```json
+   "chat.plugins.enabled": true,
+   "chat.plugins.marketplaces": ["RafaelFCarneiro/patty-marketplace"]
+   ```
+
+2. Open **Agent Customizations → Browse**, pick `patty` and select **Install**.
+
+### Codex
+
+1. Add the marketplace:
+
+   ```bash
+   codex plugin marketplace add RafaelFCarneiro/patty-marketplace
+   ```
+
+2. In `codex`, type `/plugins`, open the **PATTY** tab, pick `patty` and install it.
+
+### After installing
+
+Start a new session. The first PATTY tool call asks you to sign in (PATTY's
 [`docs/mcp-clients.md`](https://github.com/RafaelFCarneiro/patty/blob/main/docs/mcp-clients.md)).
-
-**Already set PATTY up with `setup`?** Run `npx @rfc0/patty@latest setup <client> --remove-config` first, or the
-client runs two PATTY servers and lists every tool twice. It removes only PATTY's own entry and skills.
 
 ## Clients that use `setup` instead
 
