@@ -20,11 +20,26 @@ claude plugin install patty@patty
 Inside a session, the same two steps are `/plugin marketplace add RafaelFCarneiro/patty-marketplace` and
 `/plugin install patty@patty`.
 
-### Claude Desktop (Code and Cowork)
+### Claude Desktop
+
+#### Cowork
 
 1. Open **Customize → Plugins → Add marketplace**.
 2. Enter `RafaelFCarneiro/patty-marketplace`.
 3. Select **Install** on `patty`.
+
+#### Code
+
+Plugins installed from **Customize** (the Cowork steps above) also reach Code. Or, in a Code session:
+
+```text
+/plugin marketplace add RafaelFCarneiro/patty-marketplace
+/plugin install patty@patty
+```
+
+> [!NOTE]
+> **Chat** doesn't run a plugin's local MCP server. Connect it with `setup` instead: see
+> [Clients that use `setup` instead](#clients-that-use-setup-instead).
 
 ### Copilot CLI
 
