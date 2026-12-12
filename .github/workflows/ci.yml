@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  # The branch ruleset requires this check by its name: keep "validate".
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Validate the marketplace and each plugin (claude plugin validate)
+        run: |
+          npm install --global @anthropic-ai/claude-code@latest
+          claude plugin validate --strict .
+          for plugin in plugins/*/; do claude plugin validate --strict "$plugin"; done
+
+      - name: Check that catalogs, manifests and MCP files agree
+        run: node scripts/check-agreement.mjs
+
+      - name: Check that every skill is a pointer
+        run: node scripts/check-skill-pointers.mjs

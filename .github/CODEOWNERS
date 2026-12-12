@@ -1,0 +1,12 @@
+# Global fallback owner
+* @RafaelFCarneiro
+
+# Catalogs and plugins
+/.claude-plugin/ @RafaelFCarneiro
+/.agents/ @RafaelFCarneiro
+/plugins/ @RafaelFCarneiro
+
+# Quality and release controls
+/.github/workflows/ @RafaelFCarneiro
+/scripts/ @RafaelFCarneiro
+/CLAUDE.md @RafaelFCarneiro

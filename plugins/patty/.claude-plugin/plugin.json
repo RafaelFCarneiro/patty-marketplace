@@ -1,0 +1,11 @@
+{
+  "name": "patty",
+  "version": "1.0.0",
+  "description": "PATTY's MCP server (npx @rfc0/patty@latest) and its dashboard and tour skills.",
+  "author": {
+    "name": "Rafael Carneiro",
+    "url": "https://github.com/RafaelFCarneiro"
+  },
+  "repository": "https://github.com/RafaelFCarneiro/patty-marketplace",
+  "license": "Apache-2.0"
+}
