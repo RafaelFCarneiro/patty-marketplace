@@ -10,13 +10,6 @@ own, so switching from a config-file setup keeps your data.
 
 Each client adds the marketplace, then installs `patty`.
 
-**Already set PATTY up with `setup`?** Remove that setup first, or the client runs two PATTY servers and lists every
-tool twice. This removes only PATTY's own config entry and skills:
-
-```bash
-npx @rfc0/patty@latest setup <client> --remove-config
-```
-
 ### Claude Code
 
 ```bash
@@ -65,6 +58,14 @@ copilot plugin install patty@patty
 
 Start a new session. The first PATTY tool call asks you to sign in (PATTY's
 [`docs/mcp-clients.md`](https://github.com/RafaelFCarneiro/patty/blob/main/docs/mcp-clients.md)).
+
+> [!NOTE]
+> **Already set PATTY up with `setup`?** Remove that setup first, or the client runs two PATTY servers and lists
+> every tool twice. This removes only PATTY's own config entry and skills:
+>
+> ```bash
+> npx @rfc0/patty@latest setup <client> --remove-config
+> ```
 
 ## Clients that use `setup` instead
 
