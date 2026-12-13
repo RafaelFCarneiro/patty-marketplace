@@ -82,6 +82,13 @@ Start a new session. The first PATTY tool call asks you to sign in (PATTY's
 > npx @rfc0/patty@latest setup <client> --remove-config
 > ```
 
+## If PATTY doesn't respond
+
+When PATTY's tools are missing, its server did not start, and the plugin's skills tell the agent so. The usual cause
+is Node.js missing or older than 26 (PATTY runs with `npx -y @rfc0/patty@latest`): check with `node -v`, install
+Node.js 26 LTS from [nodejs.org](https://nodejs.org), then fully quit and reopen the app. If Node 26+ is there, the
+server's own error is in the app's MCP or plugin settings or logs.
+
 ## Clients that use `setup` instead
 
 Claude Desktop's chat doesn't run a plugin's local MCP server, OpenCode has no plugin format, and Antigravity's

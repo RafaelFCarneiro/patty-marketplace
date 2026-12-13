@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "patty",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PATTY's MCP server (npx @rfc0/patty@latest) and its dashboard and tour skills.",
   "author": {
     "name": "Rafael Carneiro",
