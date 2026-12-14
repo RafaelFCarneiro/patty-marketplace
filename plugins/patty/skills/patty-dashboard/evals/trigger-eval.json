@@ -59,5 +59,6 @@
   {
     "query": "plot my spending trend for the last 6 months right here so I can see it without leaving the chat",
     "should_trigger": false
-  }
+  },
+  { "query": "what did I spend on groceries last month? the patty tools don't seem to be there", "should_trigger": true }
 ]
